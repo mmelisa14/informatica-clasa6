@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Atelierul Scratch</title>
+<meta name="claude:search" content="Pagină educațională în română cu 3 proiecte Scratch pas cu pas, de la mișcarea unui sprite, la text animat, până la un joc de prins stele. Fiecare proiect are un demo interactiv și blocuri colorate în stil Scratch. Seamănă cu un tutorial de programare pentru copii.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f4ff;--card:#fff;--tx:#241f3d;--mu:#6b6785;--ac:#7c4dff;--bd:#e3dff5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14122a;--card:#1f1c3a;--tx:#efecff;--mu:#a9a4cc;--ac:#a58bff;--bd:#352f5e}}
+:root[data-theme="dark"]{--bg:#14122a;--card:#1f1c3a;--tx:#efecff;--mu:#a9a4cc;--ac:#a58bff;--bd:#352f5e}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+.w{max-width:880px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);margin:.2em 0}
+.sub{color:var(--mu);margin-top:0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.tabs button{flex:1;min-width:140px;padding:12px;border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:14px;font-weight:700;font-size:.95rem;cursor:pointer}
+.tabs button small{display:block;font-weight:400;color:var(--mu)}
+.tabs button.on{border-color:var(--ac);background:var(--ac);color:#fff}
+.tabs button.on small{color:#efe}
+.p{display:none;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px}
+.p.on{display:block}
+h2{margin:.1em 0}
+canvas{width:100%;max-width:100%;border-radius:14px;border:2px solid var(--bd);background:#cfe9ff;touch-action:none;display:block}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.ctl button,.ctl input[type=text]{padding:8px 12px;border-radius:10px;border:2px solid var(--bd);background:var(--bg);color:var(--tx);font-size:.95rem}
+.ctl button{cursor:pointer;font-weight:700}
+.ctl button:active{background:var(--ac);color:#fff}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;margin:14px 0;padding-left:42px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:800}
+.stack{display:inline-flex;flex-direction:column;margin-top:6px;vertical-align:top}
+.b{display:block;color:#fff;padding:6px 12px;font-size:.88rem;font-weight:600;border-radius:6px;margin-top:-1px;box-shadow:inset 0 -2px rgba(0,0,0,.18);width:max-content;max-width:100%}
+.ev{background:#e6a800;border-radius:16px 16px 6px 6px}.mo{background:#4c97ff}.lo{background:#9966ff}.co{background:#ffab19}.se{background:#3fa5d0}.va{background:#ff8c1a}.op{background:#59c059}
+.tip{background:var(--bg);border-left:4px solid var(--ac);padding:10px 14px;border-radius:8px;margin:14px 0;color:var(--mu)}
+.ch{background:var(--bg);border-radius:12px;padding:12px 16px}
+.ch li{margin:4px 0}
+#sc{font-weight:800}
+.wh{display:inline-block;background:var(--ac);color:#fff;border-radius:8px;padding:2px 10px;font-size:.8rem;font-weight:700;margin:6px 0 2px}
+details{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 16px;margin-top:16px}summary{cursor:pointer;font-weight:800}
+.ex{width:100%;border-collapse:collapse;margin-top:10px;font-size:.9rem}.ex th,.ex td{border:1px solid var(--bd);padding:6px 10px;text-align:left;vertical-align:top}.ex th{background:var(--bg)}.ex td:first-child{font-weight:700;width:38%}.cl{font-size:.85rem;color:var(--mu)}
+.rw{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px;align-items:center;margin-bottom:3px}
+.cb{display:flex;align-items:stretch}.ind{width:18px;border-left:3px solid var(--bd);margin-left:4px;flex:none}
+.xp{font-size:.85rem;color:var(--mu)}.hat{border-radius:16px 16px 6px 6px}
+.sc{border:1px solid var(--bd);border-radius:14px;padding:12px;margin:10px 0 22px;background:var(--bg)}
+@media(max-width:620px){.rw{grid-template-columns:1fr;gap:2px;margin-bottom:8px}}
+@media print{.tabs,details{display:none}.p{display:block!important}canvas,.ctl{display:none}}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>🐱 Atelierul Scratch</h1>
+<p class="sub">Trei proiecte mici, de la zero la un joc. Încearcă demo-ul, apoi refă-l în <b>scratch.mit.edu</b> cu blocurile de mai jos.</p>
+
+<details open><summary>📍 Unde pun codul și cum leg totul (citește întâi)</summary>
+<ol>
+<li>În <b>scratch.mit.edu</b> apasă <b>Creează</b>. Jos-dreapta ai <b>panoul Sprite-uri</b> (personajele) și mai jos <b>Fundal</b> (scena).</li>
+<li>Dai clic pe un sprite, apoi pe fila <b>Cod</b>. Codul se pune <u>doar pe sprite-ul indicat</u> la fiecare pas (eticheta mov 📍).</li>
+<li>Trage blocurile din stânga în zona de cod și lipește-le sub altul, ca la piese de lego.</li>
+<li><b>Variabilă:</b> Variabile → Creează o variabilă. Bifează „Pentru toți” dacă o folosesc mai multe sprite-uri.</li>
+<li><b>Mesaj:</b> Evenimente → „emite mesaj” → Mesaj nou. Sprite-ul care ascultă folosește „când primesc mesajul”. Așa se leagă personajele între ele.</li>
+<li><b>Costum:</b> fila Costume îți lasă să desenezi (zidurile, țevile, fundalul).</li>
+<li>Salvează: Fișier → Salvează pe calculatorul tău.</li>
+</ol></details>
+<div class="tabs" role="tablist">
+<button class="on" data-t="0">1 · Pisica merge<small>Începător · mișcare</small></button>
+<button data-t="1">2 · Text care dansează<small>Mediu · aspect + bucle</small></button>
+<button data-t="2">3 · Prinde stelele<small>Avansat · joc complet</small></button>
+<button data-t="3">4 · Labirint<small>Culori + atingeri</small></button>
+<button data-t="4">5 · Flappy Bird<small>Gravitație + clone</small></button>
+<button data-t="5">6 · Pong<small>Ricoșeu + paletă</small></button>
+<button data-t="6">7 · Poveste<small>Mesaje difuzate</small></button>
+<button data-t="7">8 · Cod complet<small>Fără secționare</small></button>
+</div>
+
+<!-- PROIECT 1 -->
+<section class="p on">
+<h2>Proiect 1 · Pisica merge și vorbește</h2>
+<p>Ce înveți: evenimente, mișcare, rotire, balon de text.</p>
+<canvas id="c1" width="480" height="260"></canvas>
+<div class="ctl">
+<button data-k="ArrowLeft">◀</button><button data-k="ArrowUp">▲</button><button data-k="ArrowDown">▼</button><button data-k="ArrowRight">▶</button>
+<button id="say">💬 Miau!</button><button id="auto">🔁 Plimbare automată</button>
+</div>
+<p class="sub">Pe calculator poți folosi și săgețile și tasta spațiu.</p>
+<ol class="steps">
+<li><b>Începutul programului</b><br><span class="stack"><span class="b ev">când se dă clic pe 🏴</span><span class="b mo">mergi la x: 0 y: 0</span></span></li>
+<li><b>Deplasare cu săgeți</b> (repetă pentru fiecare tastă)<br><span class="stack"><span class="b ev">când se apasă tasta săgeată dreapta</span><span class="b mo">adaugă 10 la x</span></span></li>
+<li><b>Vorbește la spațiu</b><br><span class="stack"><span class="b ev">când se apasă tasta spațiu</span><span class="b lo">spune Miau! timp de 1 secunde</span></span></li>
+<li><b>Plimbare automată</b> care se întoarce la margine<br><span class="stack"><span class="b ev">când se dă clic pe acest sprite</span><span class="b co">repetă întruna</span><span class="b mo">&nbsp;&nbsp;mută 5 pași</span><span class="b mo">&nbsp;&nbsp;dacă ești la margine, întoarce-te</span><span class="b lo">&nbsp;&nbsp;următorul costum</span><span class="b co">&nbsp;&nbsp;așteaptă 0.1 secunde</span></span></li>
+</ol>
+<div class="tip">💡 Setează „stil de rotire” pe stânga-dreapta, ca pisica să nu stea cu capul în jos.</div>
+</section>
+
+<!-- PROIECT 2 -->
+<section class="p">
+<h2>Proiect 2 · Text care dansează</h2>
+<p>Ce înveți: variabile, bucle, efecte de culoare, clone (litere separate).</p>
+<canvas id="c2" width="480" height="260" style="background:#1b1440"></canvas>
+<div class="ctl">
+<input type="text" id="tx" value="SCRATCH" maxlength="14" aria-label="Textul">
+<label>Viteză <input type="range" id="sp" min="1" max="10" value="4"></label>
+<label>Înălțime val <input type="range" id="am" min="0" max="50" value="25"></label>
+</div>
+<ol class="steps">
+<li><b>Creează o variabilă</b> numită <i>timp</i> și o listă cu literele<br><span class="stack"><span class="b ev">când se dă clic pe 🏴</span><span class="b va">setează timp la 0</span></span></li>
+<li><b>Fiecare literă = un clone</b><br><span class="stack"><span class="b co">pentru fiecare literă din text:</span><span class="b co">&nbsp;&nbsp;creează un clone al meu</span><span class="b va">&nbsp;&nbsp;adaugă 1 la nr_litera</span></span></li>
+<li><b>Mișcarea de val</b><br><span class="stack"><span class="b ev">când pornesc ca clone</span><span class="b co">repetă întruna</span><span class="b mo">&nbsp;&nbsp;setează y la (sin de (timp + nr_litera × 30)) × 25</span><span class="b lo">&nbsp;&nbsp;adaugă 5 la efectul culoare</span><span class="b va">&nbsp;&nbsp;adaugă 3 la timp</span></span></li>
+</ol>
+<div class="tip">💡 Operatorul <span class="b op" style="display:inline-block">sin de ( )</span> face valul. Schimbă 25 cu un număr mai mare și vezi ce se întâmplă.</div>
+</section>
+
+<!-- PROIECT 3 -->
+<section class="p">
+<h2>Proiect 3 · Prinde stelele ⭐</h2>
+<p>Ce înveți: variabile (scor, vieți), clone, coliziuni, dificultate crescătoare, final de joc.</p>
+<canvas id="c3" width="480" height="300" style="background:linear-gradient(#1b1b4d,#4b3a8a)"></canvas>
+<div class="ctl"><button id="go">▶ Start</button><span>Scor: <span id="sc">0</span> · Vieți: <span id="lv">3</span></span></div>
+<p class="sub">Mută coșul 🧺 cu mouse-ul, degetul sau săgețile. Prinde ⭐, ferește-te de 💣.</p>
+<ol class="steps">
+<li><b>Pregătire</b><br><span class="stack"><span class="b ev">când se dă clic pe 🏴</span><span class="b va">setează scor la 0</span><span class="b va">setează vieți la 3</span><span class="b mo">mergi la x: 0 y: -140</span></span></li>
+<li><b>Coșul urmărește mouse-ul</b><br><span class="stack"><span class="b co">repetă până când vieți = 0</span><span class="b mo">&nbsp;&nbsp;setează x la (x mouse)</span></span></li>
+<li><b>Obiectele cad</b> (sprite „Stea”, stă ascuns)<br><span class="stack"><span class="b ev">când se dă clic pe 🏴</span><span class="b co">repetă până când vieți = 0</span><span class="b co">&nbsp;&nbsp;creează un clone al meu</span><span class="b co">&nbsp;&nbsp;așteaptă (1 − scor / 100) secunde</span></span><br><span class="stack"><span class="b ev">când pornesc ca clone</span><span class="b mo">mergi la x: (număr aleator între -200 și 200) y: 180</span><span class="b co">repetă până când y &lt; -170</span><span class="b mo">&nbsp;&nbsp;adaugă -5 la y</span></span></li>
+<li><b>Coliziune</b> (în interiorul buclei clonei)<br><span class="stack"><span class="b co">dacă atingi Coș? atunci</span><span class="b va">&nbsp;&nbsp;adaugă 1 la scor</span><span class="b ev">&nbsp;&nbsp;emite sunet „pop”</span><span class="b co">&nbsp;&nbsp;șterge acest clone</span></span></li>
+<li><b>Final</b><br><span class="stack"><span class="b ev">când vieți = 0</span><span class="b lo">spune „Joc terminat!”</span><span class="b co">oprește tot</span></span></li>
+</ol>
+<div class="tip">💡 Formula „1 − scor/100” face jocul mai rapid cu cât prinzi mai multe stele.</div>
+<details><summary>📖 Explicația blocurilor</summary>
+<p class='cl'>Culori: galben = Evenimente, portocaliu = Control și Variabile, albastru = Mișcare, mov = Aspect, albastru deschis = Detectare, verde = Operatori. În fișierul .sb3 formula de așteptare e „1 − scor/200”.</p>
+<table class='ex'><tr><th>Bloc<th>Ce face
+<tr><td>Sprite Coș<td>
+<tr><td>mergi la x:0 y:-140<td>Pune coșul jos.
+<tr><td>setează scor 0, vieți 3<td>Resetează jocul.
+<tr><td>repetă până când vieți = 0 → setează x la (x mouse)<td>Coșul urmărește mouse-ul stânga-dreapta până se termină viețile.
+<tr><td>spune Joc terminat!<td>Apare după ce se termină bucla.
+<tr><td>Sprite Stea, scriptul 1<td>
+<tr><td>ascunde<td>Steaua originală rămâne ascunsă și doar face clone.
+<tr><td>repetă până când vieți = 0: creează un clone, așteaptă (1 − scor/200) secunde<td>La început așteaptă 1 secundă, apoi tot mai puțin, deci stelele cad tot mai des.
+<tr><td>Sprite Stea, scriptul 2 (pe fiecare clonă)<td>
+<tr><td>mergi la x:(aleator −200…200) y:180<td>Clona apare sus, într-un loc la întâmplare.
+<tr><td>dacă (aleator 1…5) = 1 → costum bombă, altfel stea<td>Una din 5 obiecte e bombă (20%).
+<tr><td>repetă până când y &lt; −150 sau vieți = 0 → adaugă −5 la y<td>Clona cade.
+<tr><td>dacă atingi Coș<td>Dacă numele costumului e „bombă”, pierzi o viață, altfel primești un punct. Apoi clona se șterge.
+<tr><td>șterge acest clone<td>O șterge și dacă a căzut pe jos.</table></details>
+</section>
+
+<!-- P4 -->
+<section class="p">
+<h2>Proiect 4 · Labirint</h2>
+<p>Ce înveți: „atingi culoarea?”, rezetare la start, câștig.</p>
+<canvas id="c4" width="480" height="300"></canvas>
+<div class="ctl"><button data-k="ArrowLeft">◀</button><button data-k="ArrowUp">▲</button><button data-k="ArrowDown">▼</button><button data-k="ArrowRight">▶</button><button id="r4">↺ De la start</button></div>
+<ol class="steps">
+<li><b>Desenează labirintul</b><br><span class="wh">📍 Fundal → fila Fundaluri</span><br>Cu instrumentul Linie, grosime mare, culoare <b>neagră</b>, desenează pereții. Lasă pasaje late (mai late decât pisica). În colț desenează un pătrat <b>verde</b> = ieșirea.</li>
+<li><b>Pregătește pisica</b><br><span class="wh">📍 Sprite: Pisica</span><br><span class="stack"><span class="b ev">când se dă clic pe 🏴</span><span class="b lo">setează mărimea la 30 %</span><span class="b mo">mergi la x: -200 y: 140</span></span></li>
+<li><b>Mișcarea</b> (în același script, sub cele de mai sus)<br><span class="stack"><span class="b co">repetă întruna</span><span class="b co">&nbsp;&nbsp;dacă tasta săgeată dreapta e apăsată? atunci</span><span class="b mo">&nbsp;&nbsp;&nbsp;&nbsp;adaugă 3 la x</span><span class="b co">&nbsp;&nbsp;dacă tasta săgeată stânga e apăsată? atunci</span><span class="b mo">&nbsp;&nbsp;&nbsp;&nbsp;adaugă -3 la x</span></span><br>La fel pentru sus (adaugă 3 la y) și jos (adaugă -3 la y).</li>
+<li><b>Atingi peretele → înapoi la start</b> (în aceeași buclă „repetă întruna”)<br><span class="stack"><span class="b co">dacă atingi culoarea ⬛ negru? atunci</span><span class="b mo">&nbsp;&nbsp;mergi la x: -200 y: 140</span><span class="b lo">&nbsp;&nbsp;spune Au! timp de 1 secunde</span></span><br>Culoarea se alege cu pipeta din bloc, apoi dai clic pe perete.</li>
+<li><b>Ai câștigat</b> (tot în buclă)<br><span class="stack"><span class="b co">dacă atingi culoarea 🟩 verde? atunci</span><span class="b lo">&nbsp;&nbsp;spune Bravo! Ai ieșit!</span><span class="b co">&nbsp;&nbsp;oprește tot</span></span></li>
+</ol>
+<div class="tip">💡 Dacă pisica se blochează în perete, micșorează-i mărimea sau lărgește pasajele. Poți face nivelul 2 cu un fundal nou și mesajul „nivel2”.</div>
+<details><summary>📖 Explicația blocurilor</summary>
+<p class='cl'>Pe fundal sunt zidurile negre și pătratul verde de ieșire. Tot codul e pe sprite-ul Pisica.</p>
+<table class='ex'><tr><th>Bloc<th>Ce face
+<tr><td>setează stilul de rotire stânga-dreapta<td>Pisica nu se răstoarnă când merge spre stânga.
+<tr><td>setează mărimea la 30%<td>O micșorează ca să încapă pe pasaje.
+<tr><td>mergi la x:-200 y:140<td>Punctul de start, sus în stânga.
+<tr><td>repetă întruna<td>Verifică tastele și culorile de zeci de ori pe secundă.
+<tr><td>dacă tasta săgeată … apăsată → adaugă ±3 la x sau y<td>Patru blocuri, câte unul pentru fiecare săgeată, mută pisica 3 pași.
+<tr><td>dacă atingi culoarea negru<td>Ai atins un zid: pisica revine la start și spune „Au!” o secundă.
+<tr><td>dacă atingi culoarea verde<td>Ai ajuns la ieșire: spune „Bravo!” și oprește tot.
+<tr><td>Atenție<td>Culoarea din „atingi culoarea” trebuie să fie exact cea desenată. Alege-o cu pipeta.</table></details>
+</section>
+
+<!-- P5 -->
+<section class="p">
+<h2>Proiect 5 · Flappy Bird</h2>
+<p>Ce înveți: gravitație cu variabila <i>viteză</i>, clone, scor. Apasă spațiu sau dă clic pe scenă ca să zbori.</p>
+<canvas id="c5" width="480" height="300" style="background:linear-gradient(#8fd8ff,#d8f3ff)"></canvas>
+<ol class="steps">
+<li><b>Variabile</b><br><span class="wh">📍 Orice sprite</span><br>Creează <i>viteză</i> (<b>doar pentru acest sprite</b>, la Pasăre) și <i>scor</i> (<b>pentru toți</b>).</li>
+<li><b>Pasărea cade și sare</b><br><span class="wh">📍 Sprite: Pasăre</span><br><span class="stack"><span class="b ev">când se dă clic pe 🏴</span><span class="b mo">mergi la x: -100 y: 0</span><span class="b va">setează viteză la 0</span><span class="b va">setează scor la 0</span><span class="b co">repetă întruna</span><span class="b va">&nbsp;&nbsp;adaugă -1 la viteză</span><span class="b mo">&nbsp;&nbsp;adaugă viteză la y</span><span class="b co">&nbsp;&nbsp;dacă tasta spațiu e apăsată? atunci</span><span class="b va">&nbsp;&nbsp;&nbsp;&nbsp;setează viteză la 8</span></span></li>
+<li><b>Game over</b> (în aceeași buclă)<br><span class="stack"><span class="b co">dacă atingi Țeavă? sau y &lt; -170 atunci</span><span class="b lo">&nbsp;&nbsp;spune Game over!</span><span class="b co">&nbsp;&nbsp;oprește tot</span></span></li>
+<li><b>Desenează țeava</b><br><span class="wh">📍 Sprite nou: Țeavă → fila Costume</span><br>Un singur costum înalt cu <b>două țevi verzi</b> (sus și jos) și un spațiu liber la mijloc, de vreo 100 de pixeli.</li>
+<li><b>Fabrica de țevi</b><br><span class="wh">📍 Sprite: Țeavă</span><br><span class="stack"><span class="b ev">când se dă clic pe 🏴</span><span class="b lo">ascunde</span><span class="b co">repetă întruna</span><span class="b co">&nbsp;&nbsp;creează un clone al meu</span><span class="b co">&nbsp;&nbsp;așteaptă 1.5 secunde</span></span></li>
+<li><b>Țeava vine din dreapta</b> (script separat, tot pe Țeavă)<br><span class="stack"><span class="b ev">când pornesc ca clone</span><span class="b mo">mergi la x: 240 y: (număr aleator între -80 și 80)</span><span class="b lo">arată</span><span class="b co">repetă până când x &lt; -240</span><span class="b mo">&nbsp;&nbsp;adaugă -4 la x</span><span class="b co">&nbsp;&nbsp;dacă x = -100 atunci</span><span class="b va">&nbsp;&nbsp;&nbsp;&nbsp;adaugă 1 la scor</span><span class="b co">șterge acest clone</span></span></li>
+</ol>
+<div class="tip">💡 Joacă-te cu „-1” (gravitația) și „8” (forța săriturii). Cum se simte jocul dacă pui -0.5?</div>
+<details><summary>📖 Explicația blocurilor</summary>
+<p class='cl'>Variabila <i>viteză</i> e doar a Păsării, iar <i>scor</i> e pentru toți.</p>
+<table class='ex'><tr><th>Bloc<th>Ce face
+<tr><td>Sprite Pasăre<td>
+<tr><td>mergi la x:-100 y:0, viteză 0, scor 0<td>Pregătește începutul.
+<tr><td>adaugă −1 la viteză<td>Gravitația: viteza scade mereu, deci pasărea cade tot mai repede.
+<tr><td>adaugă (viteză) la y<td>Mută pasărea în sus sau în jos cu viteza curentă.
+<tr><td>dacă tasta spațiu → setează viteză la 8<td>Săritura: viteza devine +8 (în sus), apoi gravitația o trage iar în jos.
+<tr><td>dacă atingi Țeavă sau y &lt; −170<td>Ai pierdut: spune „Game over!” 2 secunde și oprește tot.
+<tr><td>Sprite Țeavă<td>
+<tr><td>ascunde, apoi creează un clone la 1.5 secunde<td>Originalul stă ascuns și face câte o țeavă nouă.
+<tr><td>mergi la x:240 y:(aleator −80…80)<td>Clona pornește din dreapta, la o înălțime la întâmplare, deci golul variază.
+<tr><td>repetă până când x &lt; −240 → adaugă −4 la x<td>Țeava merge spre stânga.
+<tr><td>dacă x = −100 → adaugă 1 la scor<td>Pasărea e la x = −100, deci ai trecut de țeavă.
+<tr><td>șterge acest clone<td>O șterge după ce iese din ecran.</table>
+<p class='cl'>Joacă-te cu: −1 (gravitația), 8 (puterea săriturii), −4 (viteza țevilor).</p></details>
+</section>
+
+<!-- P6 -->
+<section class="p">
+<h2>Proiect 6 · Pong</h2>
+<p>Ce înveți: ricoșeu, direcție, mouse, un mic „calculator” care joacă împotriva ta. Mută mouse-ul pe scenă sau folosește W/S.</p>
+<canvas id="c6" width="480" height="300" style="background:#0f172a"></canvas>
+<ol class="steps">
+<li><b>3 sprite-uri:</b> Paletă1 (stânga), Paletă2 (dreapta), Minge. Variabile pentru toți: <i>scor1</i>, <i>scor2</i>.</li>
+<li><b>Paleta ta</b><br><span class="wh">📍 Sprite: Paletă1</span><br><span class="stack"><span class="b ev">când se dă clic pe 🏴</span><span class="b mo">mergi la x: -220 y: 0</span><span class="b co">repetă întruna</span><span class="b mo">&nbsp;&nbsp;setează y la (y mouse)</span></span></li>
+<li><b>Paleta calculatorului</b><br><span class="wh">📍 Sprite: Paletă2</span><br><span class="stack"><span class="b ev">când se dă clic pe 🏴</span><span class="b mo">mergi la x: 220 y: 0</span><span class="b co">repetă întruna</span><span class="b co">&nbsp;&nbsp;dacă (y Minge) &gt; y atunci</span><span class="b mo">&nbsp;&nbsp;&nbsp;&nbsp;adaugă 3 la y</span><span class="b co">&nbsp;&nbsp;altfel</span><span class="b mo">&nbsp;&nbsp;&nbsp;&nbsp;adaugă -3 la y</span></span><br>„y Minge” e în Detectare → „(x poziția) a (Minge)”, apoi alegi y.</li>
+<li><b>Mingea se mișcă</b><br><span class="wh">📍 Sprite: Minge</span><br><span class="stack"><span class="b ev">când se dă clic pe 🏴</span><span class="b mo">mergi la x: 0 y: 0</span><span class="b mo">îndreaptă-te în direcția 60</span><span class="b co">repetă întruna</span><span class="b mo">&nbsp;&nbsp;mută 5 pași</span><span class="b mo">&nbsp;&nbsp;dacă ești la margine, întoarce-te</span></span></li>
+<li><b>Ricoșeu de paletă</b> (în buclă)<br><span class="stack"><span class="b co">dacă atingi Paletă1? sau atingi Paletă2? atunci</span><span class="b mo">&nbsp;&nbsp;îndreaptă-te în direcția (0 − direcție)</span><span class="b mo">&nbsp;&nbsp;mută 10 pași</span></span></li>
+<li><b>Punctele</b> (în buclă, <u>înaintea</u> „dacă ești la margine”)<br><span class="stack"><span class="b co">dacă x &gt; 230 atunci</span><span class="b va">&nbsp;&nbsp;adaugă 1 la scor1</span><span class="b mo">&nbsp;&nbsp;mergi la x: 0 y: 0</span><span class="b co">dacă x &lt; -230 atunci</span><span class="b va">&nbsp;&nbsp;adaugă 1 la scor2</span><span class="b mo">&nbsp;&nbsp;mergi la x: 0 y: 0</span></span></li>
+</ol>
+<div class="tip">💡 Pentru 2 jucători: la Paletă2 înlocuiești mișcarea automată cu taste: săgeată sus (+5 la y) și săgeată jos (-5 la y).</div>
+<details><summary>📖 Explicația blocurilor</summary>
+<p class='cl'>Direcții în Scratch: 0 = sus, 90 = dreapta, 180 = jos, −90 = stânga.</p>
+<table class='ex'><tr><th>Bloc<th>Ce face
+<tr><td>Sprite Minge<td>
+<tr><td>setează scor1 și scor2 la 0, mergi la 0,0<td>Resetează scorurile și pune mingea la mijloc.
+<tr><td>îndreaptă-te în direcția 60<td>Mingea pornește spre dreapta și puțin în sus.
+<tr><td>repetă întruna → mută 10 pași<td>Mingea înaintează. Numărul mare înseamnă minge rapidă, 5 o face mai lentă.
+<tr><td>dacă x &gt; 230<td>Mingea a trecut de paleta din dreapta: scor1 crește cu 1, mingea revine la mijloc și pornește spre stânga (−60).
+<tr><td>dacă x &lt; −230<td>La fel în stânga: scor2 crește cu 1, mingea pornește spre dreapta (60).
+<tr><td>dacă atingi Paleta1 (sau Paleta2)<td>Ricoșează mingea.
+<tr><td>îndreaptă-te în direcția (0 − direcție)<td>Oglindește direcția: din −60 devine 60, deci pare că sare de paletă.
+<tr><td>mută 10 pași<td>O scoate din paletă, ca să nu se întoarcă de două ori.
+<tr><td>dacă ești la margine, întoarce-te<td>Ricoșează de marginea de sus și de jos.
+<tr><td>Sprite Paleta1 (a ta)<td>
+<tr><td>mergi la x:-220 y:0, apoi repetă întruna: setează y la (y mouse)<td>Paleta urmează mouse-ul sus-jos. Pe orizontală stă pe loc.
+<tr><td>Sprite Paleta2 (calculatorul)<td>
+<tr><td>mergi la x:220 y:0<td>O pune în dreapta.
+<tr><td>dacă (y poziție a Minge) &gt; (y poziție) → adaugă 3 la y, altfel adaugă −3<td>Compară înălțimea mingii cu a paletei și o urmărește. Blocul „y poziție a Minge” e din Detectare.
+<tr><td>Dificultate<td>Paleta mișcă 3 pași, mingea 10, deci poți câștiga. Cu 5 în loc de 3 devine mai greu de bătut, cu 2 mai ușor.</table></details>
+</section>
+
+<!-- P7 -->
+<section class="p">
+<h2>Proiect 7 · Poveste animată</h2>
+<p>Ce înveți: mesaje difuzate, adică personajele „vorbesc pe rând”. Fiecare așteaptă mesajul celuilalt.</p>
+<canvas id="c7" width="480" height="300"></canvas>
+<div class="ctl"><button id="re">↺ Reia povestea</button></div>
+<ol class="steps">
+<li><b>Pregătire:</b> 2 sprite-uri (Pisi, Dino) și 2 fundaluri: „zi” și „seara”.<br>Creează mesajele cu „emite mesaj → Mesaj nou”: <b>r1, r2, r3, final</b>.</li>
+<li><b>Pisi începe</b><br><span class="wh">📍 Sprite: Pisi</span><br><span class="stack"><span class="b ev">când se dă clic pe 🏴</span><span class="b mo">mergi la x: -150 y: -60</span><span class="b lo">spune Salut, Dino! timp de 2 secunde</span><span class="b ev">emite mesajul r1</span></span></li>
+<li><b>Dino răspunde</b><br><span class="wh">📍 Sprite: Dino</span><br><span class="stack"><span class="b ev">când primesc mesajul r1</span><span class="b lo">spune Salut, Pisi! Ce mai faci? timp de 2 secunde</span><span class="b ev">emite mesajul r2</span></span></li>
+<li><b>Pisi, din nou</b><br><span class="wh">📍 Sprite: Pisi</span> (script nou, lângă primul)<br><span class="stack"><span class="b ev">când primesc mesajul r2</span><span class="b lo">spune Bine! Mergem la joacă? timp de 2 secunde</span><span class="b ev">emite mesajul r3</span></span></li>
+<li><b>Dino încheie</b><br><span class="wh">📍 Sprite: Dino</span><br><span class="stack"><span class="b ev">când primesc mesajul r3</span><span class="b lo">spune Da! Hai! timp de 2 secunde</span><span class="b ev">emite mesajul final</span></span></li>
+<li><b>Final</b>, cu mișcare și fundal nou (câte un script pe fiecare)<br><span class="wh">📍 Pisi</span> <span class="wh">📍 Dino</span><br><span class="stack"><span class="b ev">când primesc mesajul final</span><span class="b mo">alunecă 2 secunde la x: 150 y: -60</span></span><br><span class="wh">📍 Fundal</span><br><span class="stack"><span class="b ev">când primesc mesajul final</span><span class="b lo">schimbă fundalul în seara</span></span></li>
+</ol>
+<div class="tip">💡 Mesajul e ca un „ștafet”: nimeni nu vorbește până nu primește mesajul. Așa poți adăuga oricâte personaje.</div>
+</section>
+
+<!-- P8 -->
+<section class='p'>
+<h2>📋 Codul complet al celor 4 jocuri</h2>
+<p>Fiecare script e dintr-o singură bucată, exact ca în Scratch. <b>Linia de lângă bloc</b> arată ce e <i>în interiorul</i> unui bloc cu „gură” (repeat, if, forever). Un bloc fără linie e pus <i>sub</i> cel de deasupra. Blocurile sunt în engleză, ca în interfața Scratch.</p>
+<div class='ctl' id='jump'></div>
+<div id='codeRoot'></div>
+</section>
+
+<h2 style="margin-top:28px">🚀 Provocări în plus</h2>
+<p class="sub">Adaugă la oricare proiect: sunete (fila Sunete), un cronometru, niveluri noi sau un meniu de start cu butoane.</p>
+<ul class="ch" hidden>
+<li><b>Labirint:</b> pisica trebuie să ajungă la ieșire fără să atingă pereții (culoarea neagră).</li>
+<li><b>Flappy Bird:</b> gravitație cu o variabilă „viteză” și țevi care vin din dreapta.</li>
+<li><b>Pong:</b> o minge care se ricoșează și două palete.</li>
+<li><b>Poveste animată:</b> personaje care vorbesc între ele cu mesaje difuzate.</li>
+</ul>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const tabs=[...document.querySelectorAll('.tabs button')],panels=[...document.querySelectorAll('.p')];
+let cur=0;
+tabs.forEach(b=>b.onclick=()=>{cur=+b.dataset.t;tabs.forEach(x=>x.classList.toggle('on',x===b));panels.forEach((p,i)=>p.classList.toggle('on',i===cur))});
+const keys={};
+addEventListener('keydown',e=>{if(e.key.startsWith('Arrow')||e.key===' '){if([0,2,3,4,5].includes(cur)&&document.activeElement.tagName!=='INPUT')e.preventDefault()}keys[e.key]=1;if(cur===0&&e.key===' ')say()});
+addEventListener('keyup',e=>keys[e.key]=0);
+const emo=(g,t,x,y,s,r)=>{g.save();g.translate(x,y);if(r)g.rotate(r);g.font=s+'px serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,0,0);g.restore()};
+
+/* P1 */
+const g1=$('#c1').getContext('2d');let cat={x:240,y:150,f:1,b:0,auto:false,w:0};
+function say(){cat.b=90}
+$('#say').onclick=say;
+$('#auto').onclick=()=>{cat.auto=!cat.auto;$('#auto').textContent=cat.auto?'⏹ Oprește':'🔁 Plimbare automată'};
+document.querySelectorAll('[data-k]').forEach(b=>{const k=b.dataset.k;b.onpointerdown=()=>keys[k]=1;b.onpointerup=b.onpointerleave=()=>keys[k]=0});
+function t1(){
+ const c=g1.canvas;g1.clearRect(0,0,c.width,c.height);
+ g1.fillStyle='#9be37f';g1.fillRect(0,190,480,70);
+ g1.fillStyle='#ffe066';g1.beginPath();g1.arc(420,45,26,0,7);g1.fill();
+ const s=4;
+ if(keys.ArrowLeft){cat.x-=s;cat.f=-1}if(keys.ArrowRight){cat.x+=s;cat.f=1}
+ if(keys.ArrowUp)cat.y-=s;if(keys.ArrowDown)cat.y+=s;
+ if(cat.auto){cat.x+=3*cat.f;cat.w+=.3;if(cat.x>450||cat.x<30)cat.f*=-1}
+ cat.x=Math.max(25,Math.min(455,cat.x));cat.y=Math.max(40,Math.min(230,cat.y));
+ const hop=cat.auto?Math.abs(Math.sin(cat.w))*8:0;
+ g1.save();g1.translate(cat.x,cat.y-hop);g1.scale(-cat.f,1);emo(g1,'🐱',0,0,56);g1.restore();
+ if(cat.b>0){cat.b--;g1.fillStyle='#fff';g1.strokeStyle='#333';g1.lineWidth=2;
+  g1.beginPath();g1.roundRect(cat.x-10,cat.y-85,90,34,12);g1.fill();g1.stroke();
+  g1.fillStyle='#222';g1.font='bold 16px sans-serif';g1.textAlign='center';g1.fillText('Miau!',cat.x+35,cat.y-62)}
+}
+
+/* P2 */
+const g2=$('#c2').getContext('2d');let T=0;
+function t2(){
+ const c=g2.canvas,txt=$('#tx').value||' ',sp=+$('#sp').value,am=+$('#am').value;
+ g2.clearRect(0,0,c.width,c.height);T+=sp*.01;
+ const gap=Math.min(56,420/txt.length),x0=240-(txt.length-1)*gap/2;
+ [...txt].forEach((ch,i)=>{
+  const y=130+Math.sin(T*3+i*.7)*am,r=Math.sin(T*2+i)*.25;
+  g2.save();g2.translate(x0+i*gap,y);g2.rotate(r);
+  g2.font='bold '+Math.min(64,gap*1.1)+'px system-ui';g2.textAlign='center';g2.textBaseline='middle';
+  g2.fillStyle='hsl('+((T*100+i*30)%360)+',90%,65%)';g2.shadowColor='rgba(0,0,0,.4)';g2.shadowBlur=6;g2.fillText(ch,0,0);g2.restore()});
+ for(let i=0;i<14;i++){const a=T*(.5+i%3*.2)+i;emo(g2,'✨',240+Math.cos(a)*220,130+Math.sin(a*1.3)*100,16)}
+}
+
+/* P3 */
+const g3=$('#c3').getContext('2d');let G={on:false,x:240,it:[],sc:0,lv:3,tm:0,over:false};
+const cv3=$('#c3');
+function mv(e){const r=cv3.getBoundingClientRect();G.x=(e.clientX-r.left)*480/r.width}
+cv3.onpointermove=mv;cv3.onpointerdown=mv;
+$('#go').onclick=()=>{G={on:true,x:240,it:[],sc:0,lv:3,tm:0,over:false};ui()};
+function ui(){$('#sc').textContent=G.sc;$('#lv').textContent=G.lv}
+function t3(){
+ const c=g3.canvas;g3.clearRect(0,0,480,300);
+ if(G.on){
+  if(keys.ArrowLeft)G.x-=7;if(keys.ArrowRight)G.x+=7;
+  G.x=Math.max(30,Math.min(450,G.x));
+  const wait=Math.max(18,60-G.sc*1.5);
+  if(++G.tm>=wait){G.tm=0;G.it.push({x:20+Math.random()*440,y:-10,bomb:Math.random()<.22,v:2+Math.min(4,G.sc/10)})}
+  G.it=G.it.filter(o=>{o.y+=o.v;
+   if(o.y>250&&Math.abs(o.x-G.x)<38){if(o.bomb)G.lv--;else G.sc++;ui();return false}
+   return o.y<320});
+  if(G.lv<=0){G.on=false;G.over=true}
+ }
+ for(let i=0;i<30;i++){g3.fillStyle='rgba(255,255,255,.5)';g3.fillRect((i*97)%480,(i*53)%200,2,2)}
+ G.it.forEach(o=>emo(g3,o.bomb?'💣':'⭐',o.x,o.y,30,o.y*.05));
+ emo(g3,'🧺',G.x,265,52);
+ if(!G.on){g3.fillStyle='rgba(0,0,0,.5)';g3.fillRect(0,0,480,300);g3.fillStyle='#fff';g3.textAlign='center';g3.font='bold 28px system-ui';
+  g3.fillText(G.over?'Joc terminat! Scor: '+G.sc:'Apasă Start',240,150)}
+}
+const bub=(g,x,y,t)=>{g.font='bold 15px system-ui';const w=g.measureText(t).width+24;g.fillStyle='#fff';g.strokeStyle='#333';g.lineWidth=2;g.beginPath();g.roundRect(x-w/2,y-34,w,32,12);g.fill();g.stroke();g.fillStyle='#222';g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y-18)};
+const txt=(g,t,x,y,s,c)=>{g.fillStyle=c||'#fff';g.font='bold '+s+'px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y)};
+
+/* P4 labirint */
+const g4=$('#c4').getContext('2d');
+const W4=[[110,0,14,200],[200,100,14,200],[300,0,14,200],[400,100,14,200]];
+let M={x:30,y:40,msg:0,win:false};
+$('#r4').onclick=()=>M={x:30,y:40,msg:0,win:false};
+function t4(){
+ g4.fillStyle='#fff7d6';g4.fillRect(0,0,480,300);
+ g4.fillStyle='#38c172';g4.fillRect(430,230,50,70);emo(g4,'🏁',455,265,28);
+ g4.fillStyle='#111';W4.forEach(w=>g4.fillRect(...w));
+ if(!M.win){
+  const dx=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0),dy=(keys.ArrowDown?1:0)-(keys.ArrowUp?1:0);
+  M.x=Math.max(12,Math.min(468,M.x+dx*3));M.y=Math.max(12,Math.min(288,M.y+dy*3));
+  if(W4.some(w=>M.x+10>w[0]&&M.x-10<w[0]+w[2]&&M.y+10>w[1]&&M.y-10<w[1]+w[3])){M.x=30;M.y=40;M.msg=60}
+  if(M.x>435&&M.y>235)M.win=true;
+ }
+ emo(g4,'🐱',M.x,M.y,24);
+ if(M.msg>0){M.msg--;bub(g4,M.x+30,M.y,'Au!')}
+ if(M.win){g4.fillStyle='rgba(0,0,0,.5)';g4.fillRect(0,0,480,300);txt(g4,'Bravo! Ai ieșit! 🎉',240,150,30)}
+}
+
+/* P5 flappy */
+const c5=$('#c5'),g5=c5.getContext('2d');
+let F={y:150,v:0,p:[],t:0,s:0,on:false,over:false};
+function flap(){if(!F.on){F={y:150,v:0,p:[],t:0,s:0,on:true,over:false}}F.v=-6}
+c5.onpointerdown=flap;
+addEventListener('keydown',e=>{if(cur===4&&e.key===' ')flap()});
+function t5(){
+ g5.clearRect(0,0,480,300);
+ if(F.on){F.v+=.35;F.y+=F.v;F.t++;
+  if(F.t%90===1)F.p.push({x:480,g:70+Math.random()*160,c:0});
+  F.p.forEach(p=>{p.x-=3;if(!p.c&&p.x+50<66){p.c=1;F.s++}});
+  F.p=F.p.filter(p=>p.x>-60);
+  if(F.y>285||F.y<0||F.p.some(p=>p.x<94&&p.x+50>66&&(F.y<p.g-40||F.y>p.g+40))){F.on=false;F.over=true}
+ }
+ g5.fillStyle='#4caf50';F.p.forEach(p=>{g5.fillRect(p.x,0,50,p.g-50);g5.fillRect(p.x,p.g+50,50,300)});
+ emo(g5,'🐦',80,F.y,34,F.v*.05);
+ txt(g5,'Scor: '+F.s,60,22,20,'#123');
+ if(!F.on)txt(g5,F.over?'Game over! Scor '+F.s+' · apasă spațiu':'Apasă spațiu sau clic',240,150,24,'#123');
+}
+
+/* P6 pong */
+const c6=$('#c6'),g6=c6.getContext('2d');
+let P={a:120,b:120,x:240,y:150,vx:4,vy:2,s1:0,s2:0};
+c6.onpointermove=e=>{const r=c6.getBoundingClientRect();P.a=(e.clientY-r.top)*300/r.height-30};
+function rs(d){P.x=240;P.y=150;P.vx=4*d;P.vy=Math.random()*4-2}
+function t6(){
+ if(keys.ArrowUp||keys.w)P.a-=5;if(keys.ArrowDown||keys.s)P.a+=5;
+ P.a=Math.max(0,Math.min(240,P.a));
+ P.b+=Math.max(-3.2,Math.min(3.2,P.y-30-P.b));P.b=Math.max(0,Math.min(240,P.b));
+ P.x+=P.vx;P.y+=P.vy;
+ if(P.y<8||P.y>292)P.vy*=-1;
+ if(P.vx<0&&P.x<28&&P.x>10&&P.y>P.a&&P.y<P.a+60){P.vx=Math.min(9,Math.abs(P.vx)*1.06);P.vy+=(P.y-P.a-30)*.08}
+ if(P.vx>0&&P.x>452&&P.x<470&&P.y>P.b&&P.y<P.b+60){P.vx=-Math.min(9,Math.abs(P.vx)*1.06);P.vy+=(P.y-P.b-30)*.08}
+ if(P.x<0){P.s2++;rs(1)}if(P.x>480){P.s1++;rs(-1)}
+ g6.clearRect(0,0,480,300);g6.fillStyle='#334';for(let i=0;i<300;i+=24)g6.fillRect(238,i,4,12);
+ g6.fillStyle='#38bdf8';g6.fillRect(10,P.a,12,60);g6.fillStyle='#f472b6';g6.fillRect(458,P.b,12,60);
+ g6.fillStyle='#fff';g6.beginPath();g6.arc(P.x,P.y,8,0,7);g6.fill();
+ txt(g6,P.s1,200,30,28);txt(g6,P.s2,280,30,28);
+}
+
+/* P7 poveste */
+const g7=$('#c7').getContext('2d');let S={t:0};
+const L=[[0,'Salut, Dino!'],[1,'Salut, Pisi! Ce mai faci?'],[0,'Bine! Mergem la joacă?'],[1,'Da! Hai!']];
+$('#re').onclick=()=>S.t=0;
+function t7(){
+ S.t++;const i=Math.floor(S.t/120),end=i>=L.length,k=end?Math.min(1,(S.t-480)/120):0;
+ const gr=g7.createLinearGradient(0,0,0,300);gr.addColorStop(0,end?'#ff9a5a':'#7dd3fc');gr.addColorStop(1,end?'#fcd5a5':'#e0f7ff');
+ g7.fillStyle=gr;g7.fillRect(0,0,480,300);g7.fillStyle=end?'#6b8e4e':'#86d96a';g7.fillRect(0,220,480,80);
+ emo(g7,end?'🌇':'☀️',410,50,44);
+ const cx=90+k*150,dx=390-k*100;
+ emo(g7,'🐱',cx,200,64);emo(g7,'🐶',dx,200,64);
+ if(!end)bub(g7,L[i][0]?dx:cx,150,L[i][1]);
+ else if(k>=1)txt(g7,'Sfârșit 🎬',240,60,30,'#4a2a00');
+}
+
+/* COD COMPLET: k|nivel|bloc|explicatie */
+const GAMES=[
+{id:'stele',title:'⭐ Prinde stelele',prep:['Variabile (For all sprites): scor, vieți','Sprite-uri: Cos (costum: cos) și Stea (2 costume numite exact: stea și bomba)','Legătură: Cos urmărește mouse-ul. Stea face clone, iar fiecare clonă verifică „touching Cos?”. Ambele folosesc aceleași variabile scor și vieți.'],scripts:[
+['Sprite Cos · un singur script','Se pune pe sprite-ul Cos',`
+ev|0|when 🏴 clicked|Pornește jocul.
+mo|0|go to x: (0) y: (-140)|Coșul stă jos.
+va|0|set [scor] to (0)|Scor zero.
+va|0|set [vieți] to (3)|Trei vieți.
+co|0|repeat until <(vieți) = (0)>|Se repetă cât timp ai vieți.
+mo|1|set x to (mouse x)|Coșul merge unde e mouse-ul, doar stânga-dreapta.
+lo|0|say [Joc terminat!]|Se pune SUB repeat, nu în el. Apare când s-au terminat viețile.`],
+['Sprite Stea · scriptul 1 (fabrica de clone)','Se pune pe Stea',`
+ev|0|when 🏴 clicked|Pornește.
+lo|0|hide|Steaua originală se ascunde.
+co|0|repeat until <(vieți) = (0)>|Cât timp ai vieți.
+co|1|create clone of [myself]|Face o stea nouă.
+co|1|wait ((1) - ((scor) / (200))) seconds|Așteaptă tot mai puțin cu cât scorul crește.`],
+['Sprite Stea · scriptul 2 (ce face fiecare clonă)','Se pune pe Stea, într-un script separat, lângă primul',`
+co|0|when I start as a clone|Pornește pe fiecare clonă nouă.
+mo|0|go to x: (pick random (-200) to (200)) y: (180)|Apare sus, într-un loc la întâmplare.
+co|0|if <(pick random (1) to (5)) = (1)> then|Una din 5 e bombă.
+lo|1|switch costume to [bomba]|
+co|0|else|
+lo|1|switch costume to [stea]|
+lo|0|show|O arată.
+co|0|repeat until <<(y position) < (-150)> or <(vieți) = (0)>>|Cade până jos sau până se termină jocul.
+mo|1|change y by (-5)|Cade 5 pași.
+co|1|if <touching [Cos]?> then|Dacă a atins coșul:
+co|2|if <(costume [name]) = [bomba]> then|Dacă e bombă:
+va|3|change [vieți] by (-1)|Pierzi o viață.
+co|2|else|Altfel e stea:
+va|3|change [scor] by (1)|Primești un punct.
+co|2|delete this clone|Clona dispare, e sub if-else, în interiorul lui „touching”.
+co|0|delete this clone|Dispare și dacă a căzut pe jos (sub repeat until).`]]},
+{id:'labirint',title:'🐱 Labirint',prep:['Pe Fundal (Backdrop) desenezi pereții cu negru și ieșirea cu verde.','Sprite: Pisica (un singur sprite).','Legătură: blocurile „touching color” citesc culorile fundalului. Culoarea se ia cu pipeta, direct de pe perete și de pe pătratul verde.'],scripts:[
+['Sprite Pisica · un singur script','Se pune pe Pisica',`
+ev|0|when 🏴 clicked|Pornește.
+mo|0|set rotation style [left-right]|Pisica nu se răstoarnă.
+lo|0|set size to (30) %|O face mică.
+mo|0|go to x: (-200) y: (140)|Start, sus în stânga.
+co|0|forever|Se repetă la nesfârșit.
+co|1|if <key [right arrow] pressed?> then|
+mo|2|change x by (3)|Dreapta.
+co|1|if <key [left arrow] pressed?> then|
+mo|2|change x by (-3)|Stânga.
+co|1|if <key [up arrow] pressed?> then|
+mo|2|change y by (3)|Sus.
+co|1|if <key [down arrow] pressed?> then|
+mo|2|change y by (-3)|Jos.
+co|1|if <touching color [negru]?> then|Ai atins un zid.
+mo|2|go to x: (-200) y: (140)|Înapoi la start.
+lo|2|say [Au!] for (1) seconds|
+co|1|if <touching color [verde]?> then|Ai ajuns la ieșire.
+lo|2|say [Bravo! Ai ieșit!]|
+co|2|stop [all]|Oprește jocul.`]]},
+{id:'flappy',title:'🐦 Flappy Bird',prep:['Variabile: scor (For all sprites) și viteză (For this sprite only, creată cât timp e selectată Pasare)','Sprite-uri: Pasare și Teava (un costum înalt: țeavă sus + țeavă jos, cu un gol de ~100 la mijloc)','Legătură: Pasare verifică „touching Teava?”, iar clonele din Teava măresc scorul.'],scripts:[
+['Sprite Pasare · un singur script','Se pune pe Pasare',`
+ev|0|when 🏴 clicked|
+mo|0|go to x: (-100) y: (0)|Pasărea stă la x = -100.
+va|0|set [viteză] to (0)|
+va|0|set [scor] to (0)|
+co|0|forever|
+va|1|change [viteză] by (-1)|Gravitația trage în jos.
+mo|1|change y by (viteză)|Mută pasărea cu viteza curentă.
+co|1|if <key [space] pressed?> then|
+va|2|set [viteză] to (8)|Săritura (în sus).
+co|1|if <<touching [Teava]?> or <(y position) < (-170)>> then|Ai atins o țeavă sau ai căzut.
+lo|2|say [Game over!] for (2) seconds|
+co|2|stop [all]|`],
+['Sprite Teava · scriptul 1 (fabrica)','Se pune pe Teava',`
+ev|0|when 🏴 clicked|
+lo|0|hide|
+co|0|forever|
+co|1|create clone of [myself]|
+co|1|wait (1.5) seconds|O țeavă nouă la 1.5 secunde.`],
+['Sprite Teava · scriptul 2 (ce face clona)','Se pune pe Teava, script separat',`
+co|0|when I start as a clone|
+mo|0|go to x: (240) y: (pick random (-80) to (80))|Intră din dreapta, la înălțime aleasă la întâmplare.
+lo|0|show|
+co|0|repeat until <(x position) < (-240)>|
+mo|1|change x by (-4)|Merge spre stânga.
+co|1|if <(x position) = (-100)> then|A ajuns la pasăre.
+va|2|change [scor] by (1)|Ai trecut de ea: +1.
+co|0|delete this clone|Dispare după ce iese din ecran.`]]},
+{id:'pong',title:'🏓 Pong',prep:['Variabile (For all sprites): scor1, scor2','Sprite-uri: Paleta1 (stânga), Paleta2 (dreapta), Minge','Legătură: Paleta2 citește înălțimea mingii cu blocul „of” din Sensing. Minge folosește „touching Paleta1?” și „touching Paleta2?”.'],scripts:[
+['Sprite Paleta1 (a ta)','Se pune pe Paleta1',`
+ev|0|when 🏴 clicked|
+mo|0|go to x: (-220) y: (0)|Paleta în stânga.
+co|0|forever|
+mo|1|set y to (mouse y)|Urmărește mouse-ul sus-jos.`],
+['Sprite Paleta2 (calculatorul)','Se pune pe Paleta2',`
+ev|0|when 🏴 clicked|
+mo|0|go to x: (220) y: (0)|Paleta în dreapta.
+co|0|forever|
+co|1|if <([y position] of [Minge]) > (y position)> then|Mingea e mai sus decât paleta?
+mo|2|change y by (3)|Paleta urcă.
+co|1|else|
+mo|2|change y by (-3)|Paleta coboară.`],
+['Sprite Minge · un singur script','Se pune pe Minge. Cele patru „if” sunt puse unul sub altul, nu unul în altul.',`
+ev|0|when 🏴 clicked|
+va|0|set [scor1] to (0)|
+va|0|set [scor2] to (0)|
+mo|0|go to x: (0) y: (0)|
+mo|0|point in direction (60)|Pornește spre dreapta-sus.
+co|0|forever|
+mo|1|move (10) steps|Viteza (în fișierul .sb3 e 5, încearcă între 5 și 10).
+co|1|if <(x position) > (230)> then|Mingea a trecut de paleta din dreapta.
+va|2|change [scor1] by (1)|
+mo|2|go to x: (0) y: (0)|
+mo|2|point in direction (-60)|Pornește spre stânga.
+co|1|if <(x position) < (-230)> then|Mingea a trecut de paleta ta.
+va|2|change [scor2] by (1)|
+mo|2|go to x: (0) y: (0)|
+mo|2|point in direction (60)|
+co|1|if <touching [Paleta1]?> then|
+mo|2|point in direction ((0) - (direction))|Oglindește direcția: din -60 devine 60.
+mo|2|move (10) steps|O scoate din paletă.
+co|1|if <touching [Paleta2]?> then|
+mo|2|point in direction ((0) - (direction))|
+mo|2|move (10) steps|
+mo|1|if on edge, bounce|Ricoșează sus și jos. Se pune sub toate if-urile.`]]}];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+$('#jump').innerHTML=GAMES.map(g=>"<button data-j='"+g.id+"'>"+g.title+"</button>").join('');
+$('#codeRoot').innerHTML=GAMES.map(g=>{
+ let h="<div id='g_"+g.id+"'><h2>"+g.title+"</h2><div class='tip'><b>Pregătire:</b><br>"+g.prep.map(esc).join('<br>')+"</div>";
+ g.scripts.forEach(s=>{
+  h+="<h3>"+esc(s[0])+"</h3><span class='wh'>📍 "+esc(s[1])+"</span><div class='sc'>"+s[2].trim().split('\n').map(l=>{const p=l.split('|');return "<div class='rw'><div class='cb'>"+"<i class='ind'></i>".repeat(+p[1])+"<span class='b "+p[0]+(/^when/.test(p[2])?' hat':'')+"'>"+esc(p[2])+"</span></div><div class='xp'>"+esc(p[3]||'')+"</div></div>"}).join('')+"</div>";
+ });
+ return h+"</div>"}).join('');
+document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>$('#g_'+b.dataset.j).scrollIntoView({behavior:'smooth'}));
+(function loop(){([t1,t2,t3,t4,t5,t6,t7][cur]||(()=>{}))();requestAnimationFrame(loop)})();
+</script>
+</body>
+</html>
