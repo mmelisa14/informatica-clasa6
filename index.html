@@ -263,7 +263,25 @@
       desc: "-",
       ready: true,
       href: " Atelierul Scratch (1).html"
-    }
+    },
+    {
+    id: "l8",
+    name: "Proiecte Scratch – Descarcă jocurile",
+    icon: "🎮",
+    desc: "Descarcă cele patru proiecte Scratch.",
+    ready: true,
+    href: `#" onclick="[
+        '1-prinde-stelele (1).sb3',
+        '2-labirint.sb3',
+        '3-flappy-bird.sb3',
+        '4-pong (1).sb3'
+    ].forEach((f,i)=>setTimeout(()=>{
+        const a=document.createElement('a');
+        a.href=encodeURIComponent(f);
+        a.download=f;
+        a.click();
+    },i*700)); return false;`
+}
    
    
     
